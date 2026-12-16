@@ -118,7 +118,7 @@ python manage.py runserver
 The API will be available at `http://127.0.0.1:8000/`.
 
 ## Authentication
-
+(Use Postman)
 The API uses Django REST Framework's Token Authentication.
 
 After registering and logging in, include the authentication token in the request header when accessing protected endpoints.
