@@ -50,10 +50,10 @@ The project was developed to gain practical experience in building authenticated
 |---|---|---|
 | GET | `/todos/` | Retrieve all personal tasks |
 | POST | `/todos/` | Create a new task |
-| GET | `/todos/<id>/` | Retrieve a specific task |
-| PUT | `/todos/<id>/` | Update a task |
-| PATCH | `/todos/<id>/` | Partially update a task |
-| DELETE | `/todos/<id>/` | Delete a task |
+| GET | `/todos/<task_number>/` | Retrieve a specific task |
+| PUT | `/todos/<task_number>/` | Update a task |
+| PATCH | `/todos/<task_number>/` | Partially update a task |
+| DELETE | `/todos/<task_number>/` | Delete a task |
 
 ## Project Structure
 
@@ -172,3 +172,8 @@ The application uses a one-to-many relationship between users and tasks.
 
 **Vidhan**
 GitHub: https://github.com/vidhan-79
+
+
+## User-specific task numbers
+
+Each user receives task numbers starting at 1. The API returns `task_number` and uses it in detail URLs such as `/todos/1/`. Internal database primary keys remain globally unique. Numbers are not reused after deletion. Existing tasks are numbered by creation ID during migration. Run `python manage.py migrate` after upgrading. Run `python manage.py test api` to check numbering and access isolation.
